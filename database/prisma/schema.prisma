@@ -1,0 +1,152 @@
+// Draft Prisma mapping of ../schema.sql. NOT validated: Prisma was not installable in the build environment.
+// After installing, prefer `npx prisma db pull` against a database created from schema.sql.
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employees {
+  id String @id
+  name String
+  department String
+  specialization String
+  expertise String[]
+  capacity Int
+  availability String
+  @@map("employees")
+}
+
+model Users {
+  id String @id
+  email String @unique
+  name String
+  role String
+  employeeId String? @map("employee_id")
+  passwordHash String @map("password_hash")
+  @@map("users")
+}
+
+model Leads {
+  id String @id
+  name String
+  phone String
+  email String
+  service String
+  location String
+  budget BigInt
+  requirements String
+  source String
+  status String
+  employeeId String? @map("employee_id")
+  plotSize Int? @map("plot_size")
+  createdAt DateTime @map("created_at")
+  lastInteraction DateTime @map("last_interaction")
+  @@map("leads")
+}
+
+model LeadEvents {
+  seq BigInt @id @default(autoincrement())
+  leadId String @map("lead_id")
+  at DateTime
+  type String
+  text String
+  author String
+  @@map("lead_events")
+}
+
+model LeadNotes {
+  id String @id
+  leadId String @map("lead_id")
+  at DateTime
+  author String
+  text String
+  @@map("lead_notes")
+}
+
+model Properties {
+  id String @id
+  title String
+  category String
+  location String
+  locality String
+  sizeSqft Int @map("size_sqft")
+  price BigInt
+  description String
+  seller Json
+  availability String
+  images String[]
+  amenities String[]
+  approval String
+  isDemo Boolean @default(true) @map("is_demo")
+  @@map("properties")
+}
+
+model Agents {
+  id String @id
+  name String
+  responsibility String
+  status String
+  @@map("agents")
+}
+
+model AgentActivities {
+  id String @id
+  at DateTime
+  agentId String @map("agent_id")
+  text String
+  leadId String? @map("lead_id")
+  simulated Boolean @default(true)
+  @@map("agent_activities")
+}
+
+model Appointments {
+  id String @id
+  leadId String @map("lead_id")
+  employeeId String @map("employee_id")
+  title String
+  type String
+  at DateTime
+  status String
+  @@map("appointments")
+}
+
+model FollowUps {
+  id String @id
+  leadId String @map("lead_id")
+  employeeId String? @map("employee_id")
+  task String
+  due DateTime
+  done Boolean @default(false)
+  @@map("follow_ups")
+}
+
+model Communications {
+  id String @id
+  channel String
+  leadId String @map("lead_id")
+  at DateTime
+  summary String
+  outcome String
+  simulated Boolean @default(true)
+  @@map("communications")
+}
+
+model Notifications {
+  id String @id
+  at DateTime
+  text String
+  read Boolean @default(false)
+  @@map("notifications")
+}
+
+model AdminActions {
+  id String @id
+  at DateTime
+  text String
+  leadId String? @map("lead_id")
+  done Boolean @default(false)
+  @@map("admin_actions")
+}

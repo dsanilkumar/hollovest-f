@@ -1,0 +1,27 @@
+{
+  "name": "holloconnect-ai-enterprise",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsx apps/web/build.ts",
+    "dev:api": "tsx watch apps/api/src/server.ts",
+    "dev:web": "tsx apps/web/build.ts && tsx apps/web/serve.ts",
+    "start": "tsx apps/api/src/hosted.ts",
+    "start:api": "tsx apps/api/src/server.ts",
+    "start:web": "tsx apps/web/serve.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "lint": "node scripts/lint.mjs",
+    "test": "tsx --test apps/api/test/api.test.ts",
+    "test:e2e": "node tests/e2e.mjs",
+    "db:export-sql": "tsx scripts/export-sql.ts",
+    "db:verify": "sh scripts/db-verify.sh",
+    "credentials:rotate": "tsx scripts/admin.ts rotate",
+    "data:backup": "tsx scripts/admin.ts backup",
+    "data:restore": "tsx scripts/admin.ts restore",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": { "react": "19.2.8", "react-dom": "19.2.8", "zod": "3.25.76" },
+  "devDependencies": { "@types/node": "^22", "esbuild": "0.28.2", "eslint": "10.1.0", "playwright": "1.63.0", "tailwindcss": "4.3.3", "tsx": "4.23.12", "typescript": "6.0.3" }
+}
